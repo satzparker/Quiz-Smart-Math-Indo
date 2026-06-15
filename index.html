@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Smart Math Indo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(135deg,#0d1b2a 0%,#1a2f4e 40%,#0f3460 70%,#16213e 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  color:#e8f4fd;
+  padding:16px;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:radial-gradient(ellipse at 20% 20%,rgba(56,189,248,0.08) 0%,transparent 50%),
+             radial-gradient(ellipse at 80% 80%,rgba(139,92,246,0.08) 0%,transparent 50%);
+  pointer-events:none;
+  z-index:0;
+}
+.container{width:100%;max-width:860px;margin:auto;position:relative;z-index:1;}
+
+/* NAVBAR */
+.navbar{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.12);
+  padding:14px 24px;
+  border-radius:20px;
+  margin-bottom:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:20px;
+  font-weight:700;
+  color:#38bdf8;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  letter-spacing:-0.3px;
+}
+.logo-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  color:#fff;
+  box-shadow:0 4px 12px rgba(14,165,233,0.35);
+}
+.navbar ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap;}
+.nav-link{
+  color:rgba(232,244,253,0.7);
+  text-decoration:none;
+  padding:8px 14px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:600;
+  transition:all 0.2s;
+  display:flex;align-items:center;gap:6px;
+}
+.nav-link:hover{background:rgba(56,189,248,0.15);color:#38bdf8;}
+.nav-link i{font-size:15px;}
+
+/* CARDS */
+.card{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:24px;
+  padding:32px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+  animation:slideUp 0.4s cubic-bezier(.16,1,.3,1);
+}
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.hidden{display:none!important;}
+
+/* TYPOGRAPHY */
+h1{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;text-align:center;margin-bottom:8px;color:#f0f9ff;}
+h2{font-size:18px;font-weight:700;text-align:center;margin-bottom:16px;color:#e8f4fd;}
+h3{font-size:15px;font-weight:700;text-align:center;margin-bottom:12px;color:#94a3b8;}
+.subtitle{text-align:center;color:#94a3b8;font-size:14px;margin-bottom:24px;line-height:1.6;}
+
+/* AVATAR */
+.avatar{
+  width:96px;height:96px;border-radius:50%;
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);
+  margin:0 auto 20px;
+  display:flex;justify-content:center;align-items:center;
+  font-size:36px;font-weight:800;color:#fff;
+  box-shadow:0 8px 24px rgba(14,165,233,0.4);
+  font-family:'Space Grotesk',sans-serif;
+}
+
+/* INPUT */
+.input-wrap{position:relative;margin-bottom:24px;}
+.input-wrap i{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  color:#64748b;font-size:18px;
+}
+.input-wrap input{
+  width:100%;padding:14px 16px 14px 46px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:14px;
+  color:#f0f9ff;font-size:15px;font-family:'Nunito',sans-serif;
+  transition:all 0.2s;
+  outline:none;
+}
+.input-wrap input::placeholder{color:#64748b;}
+.input-wrap input:focus{border-color:#38bdf8;background:rgba(56,189,248,0.08);}
+
+/* DIFFICULTY BUTTONS */
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+.diff-btn{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:16px;
+  padding:18px 12px;
+  cursor:pointer;
+  color:#e8f4fd;
+  font-family:'Nunito',sans-serif;
+  font-size:14px;font-weight:700;
+  transition:all 0.2s;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  text-align:center;
+}
+.diff-btn i{font-size:28px;}
+.diff-btn.mudah:hover,.diff-btn.mudah:focus{background:rgba(34,197,94,0.2);border-color:#22c55e;color:#86efac;}
+.diff-btn.sedang:hover,.diff-btn.sedang:focus{background:rgba(251,146,60,0.2);border-color:#fb923c;color:#fdba74;}
+.diff-btn.sulit:hover,.diff-btn.sulit:focus{background:rgba(239,68,68,0.2);border-color:#ef4444;color:#fca5a5;}
+.diff-btn .diff-label{font-size:16px;}
+.diff-btn .diff-sub{font-size:11px;color:#94a3b8;font-weight:600;}
+
+/* THEME SECTION */
+.theme-section{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);}
+.theme-grid{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;}
+.theme-btn{
+  width:44px;height:44px;border-radius:50%;border:3px solid transparent;
+  cursor:pointer;transition:all 0.2s;position:relative;
+}
+.theme-btn.active,.theme-btn:hover{border-color:#fff;transform:scale(1.15);}
+.theme-btn i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:16px;}
+
+/* TOPBAR */
+.topbar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  margin-bottom:16px;
+}
+.badge{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:10px 12px;
+  border-radius:14px;
+  text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.badge i{font-size:16px;margin-bottom:2px;}
+.badge .badge-label{font-size:10px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+.badge .badge-value{font-size:18px;font-weight:800;color:#f0f9ff;font-family:'Space Grotesk',sans-serif;}
+.badge.score-badge i{color:#fbbf24;}
+.badge.timer-badge i{color:#f87171;}
+.badge.num-badge i{color:#a78bfa;}
+.badge.name-badge i{color:#34d399;}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:20px;}
+.progress-info{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:600;}
+.progress{
+  width:100%;height:8px;
+  background:rgba(255,255,255,0.08);
+  border-radius:20px;overflow:hidden;
+}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#0ea5e9,#6366f1);transition:width 0.4s ease;border-radius:20px;}
+
+/* CATEGORY BADGE */
+.cat-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:12px;
+  font-size:13px;font-weight:700;
+  margin-bottom:16px;letter-spacing:0.3px;
+}
+.cat-math{background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);color:#86efac;}
+.cat-indo{background:rgba(251,146,60,0.15);border:1px solid rgba(251,146,60,0.3);color:#fdba74;}
+
+/* QUESTION */
+.question-box{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:20px;
+  position:relative;
+}
+.question-box::before{
+  content:'"';
+  position:absolute;top:8px;left:16px;
+  font-size:48px;color:rgba(56,189,248,0.15);
+  font-family:Georgia,serif;line-height:1;
+}
+.question-text{
+  font-size:18px;font-weight:700;color:#f0f9ff;
+  line-height:1.5;text-align:center;
+  padding:0 16px;
+}
+
+/* OPTIONS */
+.options-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.option{
+  width:100%;padding:14px 20px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:14px;color:#e8f4fd;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;font-size:15px;font-weight:600;
+  transition:all 0.2s;
+  display:flex;align-items:center;gap:12px;
+  text-align:left;
+  position:relative;overflow:hidden;
+}
+.option-letter{
+  width:30px;height:30px;border-radius:8px;
+  background:rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;
+  flex-shrink:0;font-family:'Space Grotesk',sans-serif;
+}
+.option:not([disabled]):hover{
+  background:rgba(56,189,248,0.15);
+  border-color:rgba(56,189,248,0.4);
+  transform:translateX(4px);
+}
+.option.correct{background:rgba(34,197,94,0.2)!important;border-color:#22c55e!important;color:#86efac!important;}
+.option.correct .option-letter{background:#22c55e;color:#fff;}
+.option.wrong{background:rgba(239,68,68,0.2)!important;border-color:#ef4444!important;color:#fca5a5!important;}
+.option.wrong .option-letter{background:#ef4444;color:#fff;}
+
+/* RESULT ICON */
+.result-icon{
+  width:90px;height:90px;border-radius:50%;
+  background:linear-gradient(135deg,#f59e0b,#ef4444);
+  margin:0 auto 20px;
+  display:flex;justify-content:center;align-items:center;
+  font-size:42px;
+  box-shadow:0 8px 24px rgba(245,158,11,0.4);
+}
+
+/* SCORE CARD */
+.score-card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:18px;
+  padding:24px;margin-bottom:20px;
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.score-item{
+  text-align:center;
+  padding:16px;
+  background:rgba(255,255,255,0.05);
+  border-radius:14px;
+}
+.score-item .si-label{font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+.score-item .si-value{font-size:28px;font-weight:800;font-family:'Space Grotesk',sans-serif;color:#f0f9ff;}
+.score-item.highlight .si-value{color:#fbbf24;}
+
+/* LEVEL BADGE */
+.level-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:14px;
+  font-size:15px;font-weight:700;
+  margin:0 auto 20px;
+}
+.level-pemula{background:rgba(148,163,184,0.2);border:1px solid rgba(148,163,184,0.3);color:#cbd5e1;}
+.level-amatir{background:rgba(56,189,248,0.2);border:1px solid rgba(56,189,248,0.3);color:#7dd3fc;}
+.level-pro{background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(239,68,68,0.2));border:1px solid rgba(245,158,11,0.4);color:#fde68a;}
+
+/* BTN */
+.btn{
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);
+  color:#fff;border:none;padding:14px 24px;
+  border-radius:14px;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;
+  transition:all 0.2s;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 14px rgba(14,165,233,0.35);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(14,165,233,0.45);}
+.btn:active{transform:translateY(0);}
+.btn-outline{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:none;
+}
+.btn-outline:hover{background:rgba(255,255,255,0.14);box-shadow:none;}
+.center{text-align:center;}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+
+/* LEADERBOARD */
+.lb-item{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:14px 18px;border-radius:14px;margin-bottom:10px;
+  transition:all 0.2s;
+}
+.lb-item:hover{background:rgba(255,255,255,0.09);}
+.lb-rank{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;font-family:'Space Grotesk',sans-serif;
+  color:#94a3b8;flex-shrink:0;
+}
+.lb-rank.gold{background:rgba(251,191,36,0.2);color:#fbbf24;border:1px solid rgba(251,191,36,0.3);}
+.lb-rank.silver{background:rgba(148,163,184,0.2);color:#cbd5e1;border:1px solid rgba(148,163,184,0.3);}
+.lb-rank.bronze{background:rgba(180,83,9,0.2);color:#fb923c;border:1px solid rgba(180,83,9,0.3);}
+.lb-name{flex:1;font-weight:700;color:#f0f9ff;font-size:15px;}
+.lb-score{
+  font-size:18px;font-weight:800;font-family:'Space Grotesk',sans-serif;
+  color:#38bdf8;
+}
+
+/* TIMER RING */
+.timer-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;}
+#timerCircle{
+  position:absolute;
+  transform:rotate(-90deg);
+}
+#timerCircleFg{
+  stroke-dasharray:88;
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset 1s linear,stroke 0.3s;
+}
+
+/* DIVIDER */
+.divider{height:1px;background:rgba(255,255,255,0.08);margin:20px 0;}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:40px;color:#94a3b8;}
+.empty-state i{font-size:48px;margin-bottom:12px;display:block;opacity:0.5;}
+
+@media(max-width:520px){
+  .topbar{grid-template-columns:repeat(2,1fr);}
+  .diff-grid{grid-template-columns:1fr;}
+  .score-card{grid-template-columns:1fr;}
+  .question-text{font-size:16px;}
+  .card{padding:20px;}
+}
+
+/* FEEDBACK OVERLAY */
+.feedback-overlay{
+  position:fixed;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0.6);
+  z-index:999;
+  border-radius:28px;
+  padding:36px 52px;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:all 0.25s cubic-bezier(.16,1,.3,1);
+  backdrop-filter:blur(16px);
+  min-width:220px;
+}
+.feedback-overlay.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+.feedback-correct{
+  background:rgba(21,128,61,0.92);
+  border:2px solid #22c55e;
+  box-shadow:0 0 60px rgba(34,197,94,0.5),0 20px 40px rgba(0,0,0,0.4);
+}
+.feedback-wrong{
+  background:rgba(153,27,27,0.92);
+  border:2px solid #ef4444;
+  box-shadow:0 0 60px rgba(239,68,68,0.5),0 20px 40px rgba(0,0,0,0.4);
+}
+.feedback-timeout{
+  background:rgba(120,53,15,0.92);
+  border:2px solid #f59e0b;
+  box-shadow:0 0 60px rgba(245,158,11,0.5),0 20px 40px rgba(0,0,0,0.4);
+}
+.feedback-overlay #feedbackIcon{
+  font-size:64px;
+  line-height:1;
+  margin-bottom:12px;
+  display:block;
+}
+.feedback-correct #feedbackIcon{color:#86efac;}
+.feedback-wrong #feedbackIcon{color:#fca5a5;}
+.feedback-timeout #feedbackIcon{color:#fde68a;}
+.feedback-overlay #feedbackTitle{
+  font-size:26px;font-weight:800;
+  font-family:'Space Grotesk',sans-serif;
+  color:#fff;margin-bottom:6px;
+}
+.feedback-overlay #feedbackSub{
+  font-size:14px;font-weight:600;
+  color:rgba(255,255,255,0.75);
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+    SmartQuiz
+  </div>
+  <ul>
+    <li><a href="#" class="nav-link" onclick="showSection('home')"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="#" class="nav-link" onclick="showProfile()"><i class="fa-solid fa-user"></i> Profil</a></li>
+    <li><a href="#" class="nav-link" onclick="showSection('game')"><i class="fa-solid fa-gamepad"></i> Main</a></li>
+    <li><a href="#" class="nav-link" onclick="showSection('leaderboard')"><i class="fa-solid fa-trophy"></i> Papan Skor</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="card">
+  <div class="avatar" id="avatarText"><i class="fa-solid fa-user"></i></div>
+  <h1><i class="fa-solid fa-brain" style="color:#38bdf8;margin-right:8px;"></i>Quiz Smart Math Indo</h1>
+  <p class="subtitle">Game edukasi Matematika &amp; Bahasa Indonesia — SMA/SMK Kelas 10<br><i class="fa-solid fa-circle-question" style="color:#fbbf24;"></i> 30 soal per sesi &nbsp;|&nbsp; <i class="fa-solid fa-clock" style="color:#f87171;"></i> 20 detik per soal</p>
+
+  <div class="input-wrap">
+    <i class="fa-solid fa-user-pen"></i>
+    <input type="text" id="playerName" placeholder="Masukkan nama pemain...">
+  </div>
+
+  <h3><i class="fa-solid fa-layer-group" style="color:#a78bfa;margin-right:6px;"></i>Pilih Tingkat Kesulitan</h3>
+  <div class="diff-grid">
+    <button class="diff-btn mudah" onclick="startGame('mudah')">
+      <i class="fa-solid fa-seedling" style="color:#86efac;"></i>
+      <span class="diff-label">Mudah</span>
+      <span class="diff-sub"><i class="fa-solid fa-star"></i> Pemula</span>
+    </button>
+    <button class="diff-btn sedang" onclick="startGame('sedang')">
+      <i class="fa-solid fa-fire" style="color:#fdba74;"></i>
+      <span class="diff-label">Sedang</span>
+      <span class="diff-sub"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> Menengah</span>
+    </button>
+    <button class="diff-btn sulit" onclick="startGame('sulit')">
+      <i class="fa-solid fa-crown" style="color:#fca5a5;"></i>
+      <span class="diff-label">Sulit</span>
+      <span class="diff-sub"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> Expert</span>
+    </button>
+  </div>
+
+  <div class="theme-section">
+    <h3><i class="fa-solid fa-palette" style="color:#c084fc;margin-right:6px;"></i>Tema Warna</h3>
+    <div class="theme-grid">
+      <button class="theme-btn active" style="background:linear-gradient(135deg,#0d1b2a,#0f3460);" onclick="changeTheme('#0d1b2a','#0f3460','#0ea5e9')" title="Biru Gelap">
+        <i class="fa-solid fa-check" id="themeCheck0"></i>
+      </button>
+      <button class="theme-btn" style="background:linear-gradient(135deg,#1a0a2e,#4a0e8f);" onclick="changeTheme('#1a0a2e','#4a0e8f','#a78bfa')" title="Ungu">
+        <i class="fa-solid fa-check" id="themeCheck1" style="display:none;"></i>
+      </button>
+      <button class="theme-btn" style="background:linear-gradient(135deg,#0a2e1a,#0f5132);" onclick="changeTheme('#0a2e1a','#0f5132','#34d399')" title="Hijau">
+        <i class="fa-solid fa-check" id="themeCheck2" style="display:none;"></i>
+      </button>
+      <button class="theme-btn" style="background:linear-gradient(135deg,#2e0a0a,#7f1d1d);" onclick="changeTheme('#2e0a0a','#7f1d1d','#f87171')" title="Merah">
+        <i class="fa-solid fa-check" id="themeCheck3" style="display:none;"></i>
+      </button>
+      <button class="theme-btn" style="background:linear-gradient(135deg,#1a1a0a,#713f12);" onclick="changeTheme('#1a1a0a','#713f12','#fbbf24')" title="Amber">
+        <i class="fa-solid fa-check" id="themeCheck4" style="display:none;"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="card hidden">
+  <div class="avatar" id="profileAvatar">A</div>
+  <h1 id="profileName">Player</h1>
+  <div class="center" style="margin-bottom:16px;">
+    <span class="level-badge level-pemula" id="profileLevelBadge"><i class="fa-solid fa-star"></i> <span id="playerLevel">Level Pemula</span></span>
+  </div>
+  <div style="background:rgba(255,255,255,0.05);border-radius:18px;padding:20px;margin-bottom:20px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="text-align:center;padding:14px;background:rgba(255,255,255,0.05);border-radius:12px;">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;"><i class="fa-solid fa-calculator" style="color:#86efac;"></i> Matematika</div>
+        <div style="font-size:22px;font-weight:800;font-family:'Space Grotesk',sans-serif;color:#86efac;">SMK X</div>
+      </div>
+      <div style="text-align:center;padding:14px;background:rgba(255,255,255,0.05);border-radius:12px;">
+        <div style="font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;"><i class="fa-solid fa-book-open" style="color:#fdba74;"></i> B. Indonesia</div>
+        <div style="font-size:22px;font-weight:800;font-family:'Space Grotesk',sans-serif;color:#fdba74;">SMK X</div>
+      </div>
+    </div>
+  </div>
+  <p class="subtitle"><i class="fa-solid fa-circle-info" style="color:#38bdf8;"></i> Selamat datang di Quiz Smart Math Indo!</p>
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="showSection('home')"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+    <button class="btn" onclick="showSection('home')"><i class="fa-solid fa-play"></i> Mulai Quiz</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="game" class="card hidden">
+  <div class="topbar">
+    <div class="badge name-badge">
+      <i class="fa-solid fa-user-circle"></i>
+      <span class="badge-label">Pemain</span>
+      <span class="badge-value" id="nameDisplay" style="font-size:13px;"></span>
+    </div>
+    <div class="badge score-badge">
+      <i class="fa-solid fa-star"></i>
+      <span class="badge-label">Skor</span>
+      <span class="badge-value" id="score">0</span>
+    </div>
+    <div class="badge timer-badge">
+      <i class="fa-solid fa-clock"></i>
+      <span class="badge-label">Waktu</span>
+      <span class="badge-value" id="timer">20</span>
+    </div>
+    <div class="badge num-badge">
+      <i class="fa-solid fa-list-ol"></i>
+      <span class="badge-label">Soal</span>
+      <span class="badge-value"><span id="questionNumber">1</span><span style="font-size:13px;color:#64748b;">/30</span></span>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span><i class="fa-solid fa-chart-line" style="color:#38bdf8;margin-right:4px;"></i>Progress</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+
+  <div id="category" style="margin-bottom:12px;"></div>
+
+  <div class="question-box">
+    <h2 id="question" class="question-text" style="margin-bottom:0;"></h2>
+  </div>
+
+  <div class="options-grid" id="options"></div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="restartGame()"><i class="fa-solid fa-rotate-right"></i> Restart</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="card hidden">
+  <div class="result-icon"><i class="fa-solid fa-trophy"></i></div>
+  <h1>Hasil Permainan</h1>
+
+  <div class="score-card">
+    <div class="score-item highlight">
+      <div class="si-label"><i class="fa-solid fa-star"></i> Skor Akhir</div>
+      <div class="si-value" id="finalScore">0</div>
+    </div>
+    <div class="score-item">
+      <div class="si-label"><i class="fa-solid fa-brain"></i> Estimasi IQ</div>
+      <div class="si-value" id="iqResult">—</div>
+    </div>
+  </div>
+
+  <div class="center" style="margin-bottom:20px;">
+    <span class="level-badge level-pemula" id="resultLevelBadge"><i class="fa-solid fa-medal"></i> <span id="resultLevel">Pemula</span></span>
+  </div>
+
+  <p class="subtitle" id="message"></p>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="showSection('leaderboard')"><i class="fa-solid fa-trophy"></i> Papan Skor</button>
+    <button class="btn" onclick="restartGame()"><i class="fa-solid fa-rotate-right"></i> Main Lagi</button>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="leaderboard" class="card hidden">
+  <h1><i class="fa-solid fa-trophy" style="color:#fbbf24;margin-right:8px;"></i>Papan Skor</h1>
+  <p class="subtitle">Peringkat pemain terbaik dalam sesi ini</p>
+  <div id="leaderboardList"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="showSection('home')"><i class="fa-solid fa-house"></i> Home</button>
+    <button class="btn" onclick="restartGame()"><i class="fa-solid fa-play"></i> Main Lagi</button>
+  </div>
+</div>
+
+
+<!-- FEEDBACK OVERLAY -->
+<div class="feedback-overlay" id="feedbackOverlay">
+  <span id="feedbackIcon"></span>
+  <div id="feedbackTitle"></div>
+  <div id="feedbackSub"></div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+const letters=['A','B','C','D'];
+
+function showFeedback(type, correctAnswer){
+  const overlay=document.getElementById('feedbackOverlay');
+  const icon=document.getElementById('feedbackIcon');
+  const title=document.getElementById('feedbackTitle');
+  const sub=document.getElementById('feedbackSub');
+  overlay.className='feedback-overlay feedback-'+type;
+  if(type==='correct'){
+    icon.innerHTML='<i class="fa-solid fa-circle-check"></i>';
+    title.innerText='Benar!';
+    sub.innerText='+10 poin';
+  } else if(type==='wrong'){
+    icon.innerHTML='<i class="fa-solid fa-circle-xmark"></i>';
+    title.innerText='Salah!';
+    sub.innerText='Jawaban: '+correctAnswer;
+  } else {
+    icon.innerHTML='<i class="fa-solid fa-clock"></i>';
+    title.innerText='Waktu Habis!';
+    sub.innerText='Soal dilewati';
+  }
+  overlay.classList.add('show');
+  setTimeout(()=>overlay.classList.remove('show'), 1800);
+}
+
+const allQuestions=[
+// ===== MUDAH =====
+{category:'Matematika',difficulty:'mudah',question:'25 + 17 = ?',options:['40','48','42','44'],answer:'42'},
+{category:'Matematika',difficulty:'mudah',question:'12 × 5 = ?',options:['70','50','60','55'],answer:'60'},
+{category:'Matematika',difficulty:'mudah',question:'144 ÷ 12 = ?',options:['13','12','11','14'],answer:'12'},
+{category:'Matematika',difficulty:'mudah',question:'7² = ?',options:['49','56','36','42'],answer:'49'},
+{category:'Matematika',difficulty:'mudah',question:'15% dari 200 adalah...',options:['20','25','30','35'],answer:'30'},
+{category:'Matematika',difficulty:'mudah',question:'63 ÷ 7 = ?',options:['8','9','7','6'],answer:'9'},
+{category:'Matematika',difficulty:'mudah',question:'8 × 9 = ?',options:['63','81','72','64'],answer:'72'},
+{category:'Matematika',difficulty:'mudah',question:'100 − 37 = ?',options:['73','63','53','67'],answer:'63'},
+{category:'Matematika',difficulty:'mudah',question:'√81 = ?',options:['7','8','9','10'],answer:'9'},
+{category:'Matematika',difficulty:'mudah',question:'3³ = ?',options:['9','18','27','24'],answer:'27'},
+{category:'Matematika',difficulty:'mudah',question:'50% dari 120 adalah...',options:['60','50','70','80'],answer:'60'},
+{category:'Matematika',difficulty:'mudah',question:'Bilangan prima antara 10 dan 20 adalah...',options:['12','14','11','15'],answer:'11'},
+{category:'Matematika',difficulty:'mudah',question:'FPB dari 12 dan 18 adalah...',options:['3','4','6','9'],answer:'6'},
+{category:'Matematika',difficulty:'mudah',question:'KPK dari 4 dan 6 adalah...',options:['12','18','24','6'],answer:'12'},
+{category:'Matematika',difficulty:'mudah',question:'Keliling persegi sisi 7 cm adalah...',options:['14 cm','21 cm','28 cm','49 cm'],answer:'28 cm'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Antonim kata "besar" adalah...',options:['tinggi','kecil','luas','berat'],answer:'kecil'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Sinonim "pandai" adalah...',options:['malas','cepat','cerdas','pendek'],answer:'cerdas'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Kalimat tanya diakhiri tanda...',options:['!','.',',','?'],answer:'?'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Puisi termasuk karya...',options:['ilmiah','sastra','laporan','berita'],answer:'sastra'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Cerita pendek disebut...',options:['novel','drama','cerpen','puisi'],answer:'cerpen'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Antonim kata "gelap" adalah...',options:['suram','terang','hitam','malam'],answer:'terang'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Huruf kapital digunakan di awal...',options:['kalimat','paragraf','kata','baris'],answer:'kalimat'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Kalimat perintah diakhiri tanda...',options:['?','...','!','.'],answer:'!'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Sinonim "cantik" adalah...',options:['buruk','jelek','indah','kotor'],answer:'indah'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Lawan kata "maju" adalah...',options:['cepat','lambat','mundur','berhenti'],answer:'mundur'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Kata yang maknanya sama disebut...',options:['antonim','sinonim','homonim','polisemi'],answer:'sinonim'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Tanda baca yang digunakan dalam daftar adalah...',options:['.','?','!',','],answer:','},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Bagian awal cerita disebut...',options:['klimaks','konflik','orientasi','resolusi'],answer:'orientasi'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Novel merupakan karya sastra berbentuk...',options:['puisi','prosa','drama','pantun'],answer:'prosa'},
+{category:'Bahasa Indonesia',difficulty:'mudah',question:'Kata "berlari" termasuk kata...',options:['benda','sifat','kerja','keterangan'],answer:'kerja'},
+// ===== SEDANG =====
+{category:'Matematika',difficulty:'sedang',question:'2x + 4 = 10, nilai x?',options:['2','3','5','4'],answer:'3'},
+{category:'Matematika',difficulty:'sedang',question:'Akar kuadrat 169 adalah...',options:['14','12','13','15'],answer:'13'},
+{category:'Matematika',difficulty:'sedang',question:'3x − 6 = 12, maka x =',options:['6','4','5','7'],answer:'6'},
+{category:'Matematika',difficulty:'sedang',question:'Nilai dari 5³ adalah...',options:['125','25','100','150'],answer:'125'},
+{category:'Matematika',difficulty:'sedang',question:'Gradien garis lurus disebut juga...',options:['kemiringan','luas','tinggi','jarak'],answer:'kemiringan'},
+{category:'Matematika',difficulty:'sedang',question:'Luas persegi panjang p=12, l=8 adalah...',options:['96','80','40','20'],answer:'96'},
+{category:'Matematika',difficulty:'sedang',question:'x + y = 10 dan x = 4, maka y = ?',options:['4','5','6','7'],answer:'6'},
+{category:'Matematika',difficulty:'sedang',question:'Bentuk sederhana 18/24 adalah...',options:['3/4','2/3','4/5','1/2'],answer:'3/4'},
+{category:'Matematika',difficulty:'sedang',question:'Persamaan garis y = 2x + 3 memiliki gradien...',options:['3','2','1','5'],answer:'2'},
+{category:'Matematika',difficulty:'sedang',question:'4x = 28, maka x = ?',options:['6','7','8','9'],answer:'7'},
+{category:'Matematika',difficulty:'sedang',question:'Hasil dari 2⁵ adalah...',options:['10','25','32','16'],answer:'32'},
+{category:'Matematika',difficulty:'sedang',question:'Luas segitiga alas 10, tinggi 6 adalah...',options:['60','30','20','40'],answer:'30'},
+{category:'Matematika',difficulty:'sedang',question:'Persentase 45 dari 180 adalah...',options:['20%','25%','30%','35%'],answer:'25%'},
+{category:'Matematika',difficulty:'sedang',question:'Nilai p jika 5p − 3 = 22 adalah...',options:['4','5','6','7'],answer:'5'},
+{category:'Matematika',difficulty:'sedang',question:'Keliling lingkaran r=7 (π=22/7) adalah...',options:['44','22','88','14'],answer:'44'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Teks berisi langkah disebut...',options:['narasi','anekdot','prosedur','deskripsi'],answer:'prosedur'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Ide pokok paragraf disebut...',options:['judul','ringkasan','kalimat utama','kalimat penjelas'],answer:'kalimat utama'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Teks negosiasi bertujuan untuk...',options:['hiburan','kesepakatan','kritik','berita'],answer:'kesepakatan'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Kata baku dari "ijin" adalah...',options:['ijin','izhin','izin','izn'],answer:'izin'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Paragraf gagasan utama di awal disebut...',options:['deduktif','campuran','naratif','induktif'],answer:'deduktif'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Teks yang menceritakan pengalaman nyata disebut...',options:['fiksi','nonfiksi','puisi','drama'],answer:'nonfiksi'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Kalimat yang mengandung dua klausa disebut kalimat...',options:['tunggal','majemuk','efektif','aktif'],answer:'majemuk'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Kata penghubung antar kalimat disebut...',options:['konjungsi','preposisi','interjeksi','adverbia'],answer:'konjungsi'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Teks berisi pujian dan kritik terhadap karya disebut...',options:['resensi','editorial','narasi','eksposisi'],answer:'resensi'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Paragraf induktif memiliki kalimat utama di...',options:['awal','tengah','akhir','awal dan akhir'],answer:'akhir'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Kata "sangat" termasuk kata...',options:['benda','kerja','sifat','keterangan'],answer:'keterangan'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Unsur intrinsik cerpen meliputi...',options:['latar, tema, amanat','judul, penulis, penerbit','cover, isi, lampiran','bab, subbab, daftar isi'],answer:'latar, tema, amanat'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Kata baku dari "apotik" adalah...',options:['apotik','apotek','apothek','aphotik'],answer:'apotek'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Kalimat pasif ditandai dengan imbuhan...',options:['me-','di-','ber-','ter-'],answer:'di-'},
+{category:'Bahasa Indonesia',difficulty:'sedang',question:'Bagian teks eksposisi yang berisi pendapat disebut...',options:['tesis','argumen','penegasan','narasi'],answer:'tesis'},
+// ===== SULIT =====
+{category:'Matematika',difficulty:'sulit',question:'Sin 90° = ?',options:['0','2','1/2','1'],answer:'1'},
+{category:'Matematika',difficulty:'sulit',question:'Log 100 = ?',options:['10','2','1','100'],answer:'2'},
+{category:'Matematika',difficulty:'sulit',question:'Rumus luas lingkaran adalah...',options:['πr²','2πr','p × l','s²'],answer:'πr²'},
+{category:'Matematika',difficulty:'sulit',question:'Nilai cos 0° adalah...',options:['0','1','2','1/2'],answer:'1'},
+{category:'Matematika',difficulty:'sulit',question:'Peluang muncul angka pada koin adalah...',options:['1','1/4','1/2','2'],answer:'1/2'},
+{category:'Matematika',difficulty:'sulit',question:'Tan 45° = ?',options:['0','√2','1/2','1'],answer:'1'},
+{category:'Matematika',difficulty:'sulit',question:'Nilai dari log₂ 8 adalah...',options:['2','3','4','8'],answer:'3'},
+{category:'Matematika',difficulty:'sulit',question:'f(x) = 3x + 2, maka f(4) = ?',options:['10','12','14','16'],answer:'14'},
+{category:'Matematika',difficulty:'sulit',question:'Rumus volume bola adalah...',options:['4πr²','(4/3)πr³','πr²t','2πr'],answer:'(4/3)πr³'},
+{category:'Matematika',difficulty:'sulit',question:'Akar-akar dari x² − 5x + 6 = 0 adalah...',options:['x=2 dan x=3','x=1 dan x=6','x=2 dan x=4','x=3 dan x=4'],answer:'x=2 dan x=3'},
+{category:'Matematika',difficulty:'sulit',question:'Jumlah sudut dalam segitiga adalah...',options:['90°','180°','270°','360°'],answer:'180°'},
+{category:'Matematika',difficulty:'sulit',question:'Nilai sin 30° adalah...',options:['1','√3/2','1/2','0'],answer:'1/2'},
+{category:'Matematika',difficulty:'sulit',question:'Invers fungsi f(x) = 2x + 4 adalah...',options:['f⁻¹(x)=(x−4)/2','f⁻¹(x)=2x−4','f⁻¹(x)=x/2+4','f⁻¹(x)=(x+4)/2'],answer:'f⁻¹(x)=(x−4)/2'},
+{category:'Matematika',difficulty:'sulit',question:'Deret aritmatika 2,5,8,11... suku ke-10 adalah...',options:['29','30','31','32'],answer:'29'},
+{category:'Matematika',difficulty:'sulit',question:'Determinan matriks [[2,1],[3,4]] adalah...',options:['5','8','11','6'],answer:'5'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Kalimat persuasi bertujuan...',options:['menghibur','mengajak','bercerita','menjelaskan'],answer:'mengajak'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Majas perbandingan disebut...',options:['ironi','metafora','hiperbola','personifikasi'],answer:'metafora'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Kalimat efektif harus memiliki...',options:['kejelasan','gambar','hiasan','singkatan'],answer:'kejelasan'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Teks editorial berisi...',options:['opini','iklan','cerita','dialog'],answer:'opini'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Majas yang melebih-lebihkan disebut...',options:['metafora','hiperbola','litotes','personifikasi'],answer:'hiperbola'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Majas sifat manusia pada benda mati disebut...',options:['simile','metafora','personifikasi','alegori'],answer:'personifikasi'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Struktur teks argumentasi terdiri dari...',options:['orientasi-komplikasi-resolusi','tesis-argumen-penegasan','abstrak-orientasi-krisis','pernyataan-alasan-bukti'],answer:'tesis-argumen-penegasan'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Majas litotes adalah majas yang...',options:['melebih-lebihkan','merendahkan diri','membandingkan','menyindir'],answer:'merendahkan diri'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Konotasi adalah makna kata yang bersifat...',options:['sebenarnya','kiasan','ilmiah','baku'],answer:'kiasan'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Kata "membumi" dalam kalimat "Harganya sangat membumi" termasuk majas...',options:['hiperbola','litotes','metafora','eufemisme'],answer:'metafora'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Diksi adalah pilihan...',options:['tema','kata','kalimat','paragraf'],answer:'kata'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Kalimat subjeknya dikenai pekerjaan disebut kalimat...',options:['aktif','pasif','majemuk','tunggal'],answer:'pasif'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Prolog dalam drama adalah bagian...',options:['inti cerita','penutup','pembuka','klimaks'],answer:'pembuka'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Frasa endosentrik adalah frasa yang...',options:['memiliki distribusi berbeda','memiliki distribusi sama','tidak memiliki inti','terdiri dari dua kata kerja'],answer:'memiliki distribusi sama'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Teks memaparkan objek secara rinci disebut...',options:['deskripsi','narasi','eksposisi','persuasi'],answer:'deskripsi'},
+{category:'Bahasa Indonesia',difficulty:'sulit',question:'Alur menceritakan masa lalu lalu kembali ke masa kini disebut...',options:['alur maju','alur mundur','alur campuran','alur klimaks'],answer:'alur campuran'},
+];
+
+let questions=[],currentQuestion=0,score=0,timerInterval,leaderboard=[],totalTime=20;
+
+function shuffleArray(a){return[...a].sort(()=>Math.random()-0.5);}
+
+function startGame(level){
+  const name=document.getElementById('playerName').value.trim();
+  if(!name){alert('Masukkan nama dulu!');return;}
+  document.getElementById('avatarText').innerHTML=name.charAt(0).toUpperCase();
+  document.getElementById('profileAvatar').innerHTML=name.charAt(0).toUpperCase();
+  document.getElementById('profileName').innerText=name;
+  questions=shuffleArray(allQuestions.filter(q=>q.difficulty==level));
+  currentQuestion=0;score=0;
+  showSection('game');
+  document.getElementById('nameDisplay').innerText=name.length>8?name.substring(0,7)+'…':name;
+  loadQuestion();
+}
+
+function loadQuestion(){
+  clearInterval(timerInterval);
+  let timeLeft=totalTime;
+  document.getElementById('timer').innerText=timeLeft;
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    document.getElementById('timer').innerText=timeLeft;
+    const badge=document.querySelector('.timer-badge');
+    if(timeLeft<=5){badge.style.background='rgba(239,68,68,0.2)';badge.style.borderColor='rgba(239,68,68,0.4)';}
+    else{badge.style.background='rgba(255,255,255,0.08)';badge.style.borderColor='rgba(255,255,255,0.1)';}
+    if(timeLeft<=0){clearInterval(timerInterval);showFeedback('timeout');nextQuestion();}
+  },1000);
+
+  const q=questions[currentQuestion];
+  const pct=Math.round((currentQuestion/questions.length)*100);
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressPct').innerText=pct+'%';
+  document.getElementById('questionNumber').innerText=currentQuestion+1;
+  document.getElementById('score').innerText=score;
+  document.getElementById('question').innerText=q.question;
+
+  if(q.category==='Matematika'){
+    document.getElementById('category').innerHTML='<span class="cat-badge cat-math"><i class="fa-solid fa-calculator"></i> Matematika</span>';
+  }else{
+    document.getElementById('category').innerHTML='<span class="cat-badge cat-indo"><i class="fa-solid fa-book-open"></i> Bahasa Indonesia</span>';
+  }
+
+
+  const optDiv=document.getElementById('options');
+  optDiv.innerHTML='';
+  const shuffled=shuffleArray(q.options);
+  shuffled.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='option';
+    btn.innerHTML=`<span class="option-letter">${letters[i]}</span>${opt}`;
+    btn.onclick=()=>checkAnswer(btn,opt);
+    optDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn,selected){
+  clearInterval(timerInterval);
+  const correct=questions[currentQuestion].answer;
+  document.querySelectorAll('.option').forEach(b=>{
+    b.disabled=true;
+    if(b.innerText.includes(correct)){b.classList.add('correct');}
+  });
+  if(selected===correct){
+    score+=10;btn.classList.add('correct');
+    showFeedback('correct');
+  }else{
+    btn.classList.add('wrong');
+    showFeedback('wrong',correct);
+  }
+  document.getElementById('score').innerText=score;
+  setTimeout(nextQuestion,2000);
+}
+
+function nextQuestion(){
+  currentQuestion++;
+  if(currentQuestion<questions.length){loadQuestion();}
+  else{finishGame();}
+}
+
+function finishGame(){
+  showSection('result');
+  document.getElementById('finalScore').innerText=score;
+  let iq=60;
+  if(score>=90)iq=125;
+  else if(score>=80)iq=115;
+  else if(score>=70)iq=105;
+  else if(score>=60)iq=90;
+  else if(score>=50)iq=85;
+  else if(score>=40)iq=75;
+  document.getElementById('iqResult').innerText=iq;
+
+  let level='Pemula',msg='',lvClass='level-pemula';
+  if(score>=80){level='Pro';msg=' Luar biasa! Kamu mendominasi kuis ini!';lvClass='level-pro';}
+  else if(score>=70){level='Amatir';msg=' Bagus! Terus tingkatkan kemampuanmu!';lvClass='level-amatir';}
+  else if(score>=50){msg=' Lumayan! Masih bisa lebih baik lagi.';}
+  else{msg=' Jangan menyerah! Belajar lagi yuk!';}
+
+  document.getElementById('resultLevel').innerText='Level '+level;
+  const rb=document.getElementById('resultLevelBadge');
+  rb.className='level-badge '+lvClass;
+  document.getElementById('message').innerText=msg;
+  document.getElementById('playerLevel').innerText='Level '+level;
+
+  const name=document.getElementById('playerName').value.trim();
+  leaderboard.push({name,score});
+  updateLeaderboard();
+}
+
+function updateLeaderboard(){
+  leaderboard.sort((a,b)=>b.score-a.score);
+  const list=document.getElementById('leaderboardList');
+  list.innerHTML='';
+  if(!leaderboard.length){
+    list.innerHTML='<div class="empty-state"><i class="fa-solid fa-trophy"></i><p>Belum ada data. Mainkan quiz dulu!</p></div>';
+    return;
+  }
+  const rankClasses=['gold','silver','bronze'];
+  const rankIcons=['<i class="fa-solid fa-crown" style="color:#fbbf24;"></i>','<i class="fa-solid fa-medal" style="color:#cbd5e1;"></i>','<i class="fa-solid fa-award" style="color:#fb923c;"></i>'];
+  leaderboard.forEach((p,i)=>{
+    const rc=rankClasses[i]||'';
+    const ri=rankIcons[i]||`${i+1}`;
+    list.innerHTML+=`
+      <div class="lb-item">
+        <div class="lb-rank ${rc}">${ri}</div>
+        <div class="lb-name"><i class="fa-solid fa-user" style="margin-right:8px;color:#94a3b8;font-size:13px;"></i>${p.name}</div>
+        <div class="lb-score"><i class="fa-solid fa-star" style="font-size:13px;color:#fbbf24;margin-right:4px;"></i>${p.score}</div>
+      </div>`;
+  });
+}
+
+function restartGame(){showSection('home');}
+
+function showSection(s){
+  ['home','profile','game','result','leaderboard'].forEach(id=>{
+    document.getElementById(id).classList.add('hidden');
+  });
+  document.getElementById(s).classList.remove('hidden');
+}
+
+function showProfile(){
+  const name=document.getElementById('playerName').value.trim();
+  if(!name){alert('Masukkan nama terlebih dahulu');return;}
+  showSection('profile');
+}
+
+let activeTheme=0;
+function changeTheme(c1,c2,accent,idx){
+  document.body.style.background=`linear-gradient(135deg,${c1} 0%,${c2} 60%,${c1} 100%)`;
+  document.body.style.backgroundAttachment='fixed';
+  document.querySelector('.logo').style.color=accent;
+  document.querySelector('.logo-icon').style.background=`linear-gradient(135deg,${accent},${c2})`;
+  for(let i=0;i<5;i++){
+    const el=document.getElementById('themeCheck'+i);
+    if(el)el.style.display=(i===idx)?'block':'none';
+  }
+}
+</script>
+</body>
+</html>
